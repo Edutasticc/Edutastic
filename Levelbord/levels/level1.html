@@ -11,8 +11,35 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg>
   </a>
 
-  <!-- Hier komt later de Godot-minigame van level 1.
-       Zet bij src het pad naar de Godot web-export, bijvoorbeeld "game1/index.html". -->
-  <iframe class="game" id="game" title="Minigame level 1" allow="fullscreen; autoplay; gamepad"></iframe>
+  <iframe class="game" id="game"
+          src="/Levelbord/levels/afval-sorteren-web/index.html"
+          title="Minigame level 1"
+          allow="fullscreen; autoplay; gamepad"></iframe>
+
+  <script src="/Levelbord/progress.js"></script>
+  <script>
+    const THIS_LEVEL = 1;
+
+    // Block direct access to a level that is still locked
+    getHighestCompletedLevel().then(function (highestCompleted) {
+      if (highestCompleted < THIS_LEVEL - 1) {
+        window.location.href = '/Levelbord/';
+      }
+    });
+
+    // The Godot game tells the page when the player has won
+    window.addEventListener('message', async function (event) {
+      if (event.origin !== window.location.origin) return;
+      if (!event.data || event.data.type !== 'levelCompleted') return;
+      if (event.data.level !== THIS_LEVEL) return;
+
+      try {
+        await completeLevel(THIS_LEVEL);
+        window.location.href = '/Levelbord/';
+      } catch (error) {
+        console.error(error);
+      }
+    });
+  </script>
 </body>
 </html>
