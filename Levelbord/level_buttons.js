@@ -1,29 +1,53 @@
 const levelPaths = {
-    btn1: '/Levelbord/levels/level1.html',
-    btn2: '/Levelbord/levels/level2.html',
-    btn3: '/Levelbord/levels/level3.html',
-    btn4: '/Levelbord/levels/level4.html',
-    btn5: '/Levelbord/levels/level5.html'
+    btn1: '/Edutastic/Levelbord/levels/afval-sorteren-web/index.html',
+    btn2: '/Edutastic/Levelbord/levels/level2.html',
+    btn3: '/Edutastic/Levelbord/levels/level3.html',
+    btn4: '/Edutastic/Levelbord/levels/level4.html',
+    btn5: '/Edutastic/Levelbord/levels/level5.html'
 };
 
-async function setupLevelButtons() {
-    const highestCompleted = await getHighestCompletedLevel();
+// localStorage key per level; add the others when those games exist
+const starKeys = {
+    1: 'afval_sorteren_sterren'
+};
 
-    Object.keys(levelPaths).forEach(function (id) {
-        const levelNumber = parseInt(id.replace('btn', ''), 10);
-        const button = document.getElementById(id);
-        const isUnlocked = levelNumber <= highestCompleted + 1;
-
-        if (!isUnlocked) {
-            button.classList.add('locked');
-            button.setAttribute('aria-disabled', 'true');
-            return;
-        }
-
-        button.addEventListener('click', function () {
-            window.location.href = levelPaths[id];
-        });
-    });
+function getStars(levelNumber) {
+    const key = starKeys[levelNumber];
+    return key ? Number(localStorage.getItem(key) || 0) : 0;
 }
 
-setupLevelButtons();
+function showStars(button, stars) {
+    const label = document.createElement('div');
+    label.className = 'stars';
+    label.setAttribute('role', 'img');
+    label.setAttribute('aria-label', stars + ' van 3 sterren');
+    label.textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+
+    // Place the stars in the same grid cell as the button
+    const style = getComputedStyle(button);
+    label.style.gridColumn = style.gridColumn;
+    label.style.gridRow = style.gridRow;
+
+    button.after(label);
+}
+
+Object.keys(levelPaths).forEach(function (id) {
+    const levelNumber = parseInt(id.replace('btn', ''), 10);
+    const button = document.getElementById(id);
+    const isUnlocked = levelNumber === 1 || getStars(levelNumber - 1) >= 1;
+
+    if (!isUnlocked) {
+        button.classList.add('locked');
+        button.setAttribute('aria-disabled', 'true');
+        return;
+    }
+
+    const stars = getStars(levelNumber);
+    if (stars > 0) {
+        showStars(button, stars);
+    }
+
+    button.addEventListener('click', function () {
+        window.location.href = levelPaths[id];
+    });
+});

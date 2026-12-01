@@ -40,6 +40,18 @@ app.UseStaticFiles(new StaticFileOptions
     RequestPath = "/Levelbord"
 });
 
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(Path.Combine(frontendPath, "Muziek")),
+    RequestPath = "/Muziek"
+});
+
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(Path.Combine(frontendPath, "Edutastic")),
+    RequestPath = "/Edutastic"
+});
+
 app.MapGet("/", () => Results.File(Path.Combine(frontendPath, "login.html"), "text/html"));
 app.MapGet("/login.css", () => Results.File(Path.Combine(frontendPath, "login.css"), "text/css"));
 app.MapGet("/index", () => Results.File(Path.Combine(builder.Environment.ContentRootPath, "index.html"), "text/html"));

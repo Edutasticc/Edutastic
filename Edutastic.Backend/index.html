@@ -2,12 +2,79 @@
 <html lang="nl">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Levelbord</title>
-  <link rel="stylesheet" href="/Levelbord/styles.css">
+  <title>Edutastic | Levelbord</title>
+  <link rel="stylesheet" href="/Edutastic/Levelbord/styles.css">
+  <script src="/Edutastic/Levelbord/menu.js" defer></script>
+  <script src="/Edutastic/Levelbord/level_buttons.js" defer></script>
+  <audio id="gameMusic" autoplay loop preload="auto">
+  <source src="/Edutastic/Muziek/EdutasticMenuMusic.mp3" type="audio/mpeg">
+  </audio>
 </head>
 <body>
   <main class="levelboard" aria-label="Levelbord">
-    <img src="/Levelbord/assets/drawable/Level_board.png" alt="Levelbord">
+    <div class="levelboard-stage">
+      <div class="navigation-buttons">
+        <div class="levelboard-container">
+          <img src="/Edutastic/Levelbord/assets/drawable/Level1-button.png" alt="Levelbutton" class="levelboard-image btn1" id="btn1">
+          <img src="/Edutastic/Levelbord/assets/drawable/Level2-button.png" alt="Levelbutton" class="levelboard-image btn2" id="btn2">
+          <img src="/Edutastic/Levelbord/assets/drawable/Level3-button.png" alt="Levelbutton" class="levelboard-image btn3" id="btn3">
+          <img src="/Edutastic/Levelbord/assets/drawable/Level4-button.png" alt="Levelbutton" class="levelboard-image btn4" id="btn4">
+          <img src="/Edutastic/Levelbord/assets/drawable/Level5-button.png" alt="Levelbutton" class="levelboard-image btn5" id="btn5">
+        </div>
+      </div>
+    </div>
+
+    <div class="game-menu" id="gameMenu">
+      <button class="toggle" type="button" onclick="toggleMenu()" aria-label="Menu openen of sluiten">
+        <span id="arrow">❮</span>
+      </button>
+
+      <nav class="menu-content" aria-label="Menu">
+        <a class="menu-option" href="#" id="openProfile" aria-label="Profiel">
+          <img src="/Edutastic/Levelbord/assets/drawable/Menu-Profiel.webp" alt="">
+        </a>
+        <a class="menu-option" href="#" id="openLeaderboard" aria-label="Leaderboard">
+          <img src="/Edutastic/Levelbord/assets/drawable/Menu-Top.webp" alt="">
+        </a>
+        <a class="menu-option" href="#" id="openSettings" aria-label="Instellingen">
+          <img src="/Edutastic/Levelbord/assets/drawable/Menu-Opties.webp" alt="">
+        </a>
+        <a class="menu-option" href="/" aria-label="Uitloggen">
+          <img src="/Edutastic/Levelbord/assets/drawable/Menu-Uit.webp" alt="">
+        </a>
+      </nav>
+    </div>
+
+    <div id="settingsOverlay" class="settings-overlay" aria-hidden="true">
+      <section class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <button class="close-settings" id="closeSettings" type="button" aria-label="Instellingen sluiten">✖</button>
+        <h2 id="settingsTitle">Instellingen</h2>
+        <div class="setting-item">
+          <label for="musicVolume">🎵 Muziekvolume</label>
+          
+          <div class="volume-control">
+            <span>🔈</span>
+            <input type="range" id="musicVolume" name="musicVolume" min="0" max="100" value="50">
+            <span>🔊</span>
+            <span id="musicVolumeValue">50%</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="profileOverlay" class="profile-overlay" aria-hidden="true">
+      <section class="profile-panel" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+        <button class="close-profile" id="closeProfile" type="button" aria-label="Profiel sluiten">✖</button>
+        <h2 id="profileTitle">Profiel</h2>
+      </section>
+    </div>
+
+    <div id="leaderboardOverlay" class="leaderboard-overlay" aria-hidden="true">
+      <section class="leaderboard-panel" role="dialog" aria-modal="true" aria-labelledby="leaderboardTitle">
+        <button class="close-leaderboard" id="closeLeaderboard" type="button" aria-label="Leaderboard sluiten">✖</button>
+        <h2 id="leaderboardTitle">Leaderboard</h2>
+      </section>
+    </div>
   </main>
 </body>
 </html>

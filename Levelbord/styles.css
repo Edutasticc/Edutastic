@@ -1,4 +1,3 @@
-
 * {
   box-sizing: border-box;
 }
@@ -8,9 +7,6 @@ body {
   height: 100%;
   margin: 0;
   background: #172033;
-  background-image: url('assets/drawable/Level_board.png');
-  background-repeat: no-repeat;
-  background-size: cover;
 }
 
 .levelboard {
@@ -22,6 +18,15 @@ body {
   touch-action: pan-x;
   scrollbar-width: none;
   -ms-overflow-style: none;
+}
+
+.levelboard-stage {
+  position: relative;
+  width: 300vh;
+  height: 100%;
+  background-image: url('/Edutastic/Levelbord/assets/drawable/Level_board.png');
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 
 .levelboard::-webkit-scrollbar {
@@ -37,63 +42,344 @@ body {
 }
 
 .levelboard-container {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  grid-template-rows: repeat(8, 1fr);
-  height: 100%;
-  width: 100%;              
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.navigation-buttons {
+  position: absolute;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.navigation-buttons img {
+  pointer-events: auto;
+}
+
+.levelboard-container img {
+  position: absolute;
+  width: 12.5vh;
+  height: 12.5vh;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
 }
 
 .btn1 {
-  grid-column: 2 / span 2;
-  grid-row: 5 / span 1;
-  width: 100%;              
-  height: 100%;             
-  object-fit: contain;      
-  min-width: 0;             
-  min-height: 0;            
+  left: 12.3%;
+  top: 56.5%;
 }
 
 .btn2 {
-  transform: translate(-50%, 50%); 
-  grid-column: 3 / span 1;
-  grid-row: 2 / span 1;
-  width: 100%;              
-  height: 100%;             
-  object-fit: contain;      
-  min-width: 0;             
-  min-height: 0;            
+  left: 12.3%;
+  top: 25.4%;
 }
 
 .btn3 {
-  transform: translate(20%, 20%); 
-  grid-column: 7 / span 1;
-  grid-row: 2 / span 1;
-  width: 100%;              
-  height: 100%;             
-  object-fit: contain;      
-  min-width: 0;             
-  min-height: 0;            
+  left: 41.3%;
+  top: 21.5%;
 }
 
 .btn4 {
-  transform: translate(10%, 20%); 
-  grid-column: 6 / span 1;
-  grid-row: 7 / span 1;
-  width: 100%;              
-  height: 100%;             
-  object-fit: contain;      
-  min-width: 0;             
-  min-height: 0;            
+  left: 34.5%;
+  top: 84.1%;
 }
 
 .btn5 {
-  transform: translate(-10%, -50%);
-  grid-column: 8 / span 1;
-  grid-row: 6 / span 1;
-  width: 100%;              
-  height: 100%;             
-  object-fit: contain;      
-  min-width: 0;             
-  min-height: 0;            
+  left: 45.5%;
+  top: 62.9%;
 }
+
+.game-menu {
+  position: fixed;
+  top: 20px;
+  right: 0;
+  height: calc(100vh - 40px);
+  width: 250px;
+  max-width: 42vw;
+  background-image: url('/Edutastic/Levelbord/assets/drawable/Menu-Balk.webp');
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  transform: translateX(70%);
+  transition: transform 0.35s ease;
+  z-index: 9999;
+}
+
+.game-menu.open {
+  transform: translateX(0);
+}
+
+.toggle {
+  position: absolute;
+  top: 35%;
+  left: 5%;
+  width: 30%;
+  height: 12%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: clamp(44px, 6vh, 52px);
+  line-height: 1;
+}
+
+.menu-content {
+  position: absolute;
+  top: 6%;
+  right: 4%;
+  bottom: 6%;
+  left: 32%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6vh;
+  padding: 8px;
+}
+
+.menu-option {
+  display: block;
+  width: min(100%, 16vh);
+  aspect-ratio: 1;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.menu-option:hover {
+  transform: scale(1.05);
+}
+
+.menu-option:focus-visible,
+.toggle:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+
+.menu-option img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.settings-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 10000;
+}
+
+.settings-overlay.active {
+  display: flex;
+}
+
+.settings-panel {
+  position: relative;
+  width: 90%;
+  max-width: 450px;
+  padding: 35px;
+  background: #b77b3c;
+  border: 5px solid #74451e;
+  border-radius: 20px;
+  color: white;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.5);
+  animation: settingsAppear 0.25s ease;
+}
+
+.close-settings {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 35px;
+  height: 35px;
+  border: none;
+  border-radius: 50%;
+  background: #74451e;
+  color: white;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.settings-panel h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.setting-item {
+  margin-bottom: 25px;
+}
+
+.setting-item label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.volume-control input {
+  flex: 1;
+  cursor: pointer;
+  accent-color: #f4c65e;
+}
+
+.profile-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 10000;
+}
+
+.profile-overlay.active {
+  display: flex;
+}
+
+.profile-panel {
+  position: relative;
+  width: 90%;
+  max-width: 450px;
+  padding: 35px;
+  background: #b77b3c;
+  border: 5px solid #74451e;
+  border-radius: 20px;
+  color: white;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.5);
+  animation: profileAppear 0.25s ease;
+}
+
+.close-profile {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 35px;
+  height: 35px;
+  border: none;
+  border-radius: 50%;
+  background: #74451e;
+  color: white;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.profile-panel h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.profile-panel .setting-item {
+  margin-bottom: 25px;
+}
+
+.profile-panel .setting-item label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+.leaderboard-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 10000;
+}
+
+.leaderboard-overlay.active {
+  display: flex;
+}
+
+.leaderboard-panel {
+  position: relative;
+  width: 90%;
+  max-width: 450px;
+  padding: 35px;
+  background: #b77b3c;
+  border: 5px solid #74451e;
+  border-radius: 20px;
+  color: white;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.5);
+  animation: leaderboardAppear 0.25s ease;
+}
+
+.close-leaderboard {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 35px;
+  height: 35px;
+  border: none;
+  border-radius: 50%;
+  background: #74451e;
+  color: white;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.leaderboard-panel h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.leaderboard-panel .setting-item {
+  margin-bottom: 25px;
+}
+
+.leaderboard-panel .setting-item label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+@keyframes settingsAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes profileAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes leaderboardAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
