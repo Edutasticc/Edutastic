@@ -17,29 +17,21 @@
           allow="fullscreen; autoplay; gamepad"></iframe>
 
   <script src="/Levelbord/progress.js"></script>
-  <script>
-    const THIS_LEVEL = 1;
+<script>
+  const STARS_KEY = 'afval_sorteren_sterren';
 
-    // Block direct access to a level that is still locked
-    getHighestCompletedLevel().then(function (highestCompleted) {
-      if (highestCompleted < THIS_LEVEL - 1) {
-        window.location.href = '/Levelbord/';
-      }
-    });
+  window.addEventListener('message', function (event) {
+    if (event.origin !== window.location.origin) return;
+    if (!event.data || event.data.game !== 'afval_sorteren') return;
 
-    // The Godot game tells the page when the player has won
-    window.addEventListener('message', async function (event) {
-      if (event.origin !== window.location.origin) return;
-      if (!event.data || event.data.type !== 'levelCompleted') return;
-      if (event.data.level !== THIS_LEVEL) return;
+    const stars = Number(event.data.stars);
+    if (!(stars >= 0 && stars <= 3)) return;
 
-      try {
-        await completeLevel(THIS_LEVEL);
-        window.location.href = '/Levelbord/';
-      } catch (error) {
-        console.error(error);
-      }
-    });
-  </script>
+    const best = Number(localStorage.getItem(STARS_KEY) || 0);
+    if (stars > best) {
+      localStorage.setItem(STARS_KEY, String(stars));
+    }
+  });
+</script>
 </body>
 </html>
