@@ -1,4 +1,4 @@
-const levelPaden = {
+const levelPaths = {
     btn1: '/Levelbord/levels/level1.html',
     btn2: '/Levelbord/levels/level2.html',
     btn3: '/Levelbord/levels/level3.html',
@@ -6,9 +6,24 @@ const levelPaden = {
     btn5: '/Levelbord/levels/level5.html'
 };
 
-Object.keys(levelPaden).forEach(function(id) {
-    const knop = document.getElementById(id);
-    knop.addEventListener('click', function() {
-        window.location.href = levelPaden[id];
+async function setupLevelButtons() {
+    const highestCompleted = await getHighestCompletedLevel();
+
+    Object.keys(levelPaths).forEach(function (id) {
+        const levelNumber = parseInt(id.replace('btn', ''), 10);
+        const button = document.getElementById(id);
+        const isUnlocked = levelNumber <= highestCompleted + 1;
+
+        if (!isUnlocked) {
+            button.classList.add('locked');
+            button.setAttribute('aria-disabled', 'true');
+            return;
+        }
+
+        button.addEventListener('click', function () {
+            window.location.href = levelPaths[id];
+        });
     });
-});
+}
+
+setupLevelButtons();
