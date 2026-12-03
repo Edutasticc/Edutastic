@@ -1,5 +1,6 @@
 using Microsoft.Extensions.FileProviders;
 using System.Collections.Concurrent;
+using Microsoft.AspNetCore.StaticFiles;
 
 var builder = WebApplication.CreateBuilder(args);
 var loginPogingen = new ConcurrentDictionary<string, LoginPogingen>();
@@ -23,6 +24,9 @@ builder.Services.AddCors(options =>
 var app = builder.Build();
 var frontendPath = Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, ".."));
 
+var contentTypes = new FileExtensionContentTypeProvider();
+contentTypes.Mappings[".pck"] = "application/octet-stream";
+
 if (app.Environment.IsDevelopment())
 {
     app.UseCors("LocalLogin");
@@ -37,7 +41,15 @@ app.UseStaticFiles(new StaticFileOptions
 app.UseStaticFiles(new StaticFileOptions
 {
     FileProvider = new PhysicalFileProvider(Path.Combine(frontendPath, "Levelbord")),
-    RequestPath = "/Levelbord"
+    RequestPath = "/Levelbord",
+    ContentTypeProvider = contentTypes
+});
+
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(Path.Combine(frontendPath, "Levelbord")),
+    RequestPath = "/Edutastic/Levelbord",
+    ContentTypeProvider = contentTypes
 });
 
 app.UseStaticFiles(new StaticFileOptions
@@ -46,11 +58,16 @@ app.UseStaticFiles(new StaticFileOptions
     RequestPath = "/Muziek"
 });
 
-app.UseStaticFiles(new StaticFileOptions
+var edutasticPath = Path.Combine(frontendPath, "Edutastic");
+if (Directory.Exists(edutasticPath))
 {
-    FileProvider = new PhysicalFileProvider(Path.Combine(frontendPath, "Edutastic")),
-    RequestPath = "/Edutastic"
-});
+    app.UseStaticFiles(new StaticFileOptions
+    {
+        FileProvider = new PhysicalFileProvider(edutasticPath),
+        RequestPath = "/Edutastic",
+        ContentTypeProvider = contentTypes
+    });
+}
 
 app.MapGet("/", () => Results.File(Path.Combine(frontendPath, "login.html"), "text/html"));
 app.MapGet("/login.css", () => Results.File(Path.Combine(frontendPath, "login.css"), "text/css"));
