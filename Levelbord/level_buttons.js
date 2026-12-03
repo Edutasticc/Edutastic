@@ -1,5 +1,5 @@
 const levelPaths = {
-    btn1: '/Edutastic/Levelbord/levels/ecosort-3/index.html',
+    btn1: '/Edutastic/Levelbord/levels/ecosort/index.html',
     btn2: '/Edutastic/Levelbord/levels/level2.html',
     btn3: '/Edutastic/Levelbord/levels/level3.html',
     btn4: '/Edutastic/Levelbord/levels/level4.html',
