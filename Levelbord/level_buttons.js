@@ -9,6 +9,9 @@ const levelPaths = {
 // localStorage key per level; add the others when those games exist
 const starKeys = {
     1: 'afval_sorteren_sterren'
+    2: 'waterspel_sterren'
+    4: 'groene_stad_sterren'
+    5: 'energy_maze_sterren'
 };
 
 function getStars(levelNumber) {
