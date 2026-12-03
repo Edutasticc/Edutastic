@@ -1,14 +1,17 @@
 const levelPaths = {
     btn1: '/Edutastic/Levelbord/levels/ecosort/index.html',
-    btn2: '/Edutastic/Levelbord/levels/level2.html',
+    btn2: '/Edutastic/Levelbord/levels/waterspel/index.html',
     btn3: '/Edutastic/Levelbord/levels/level3.html',
-    btn4: '/Edutastic/Levelbord/levels/level4.html',
-    btn5: '/Edutastic/Levelbord/levels/level5.html'
+    btn4: '/Edutastic/Levelbord/levels/groene_stad/index.html',
+    btn5: '/Edutastic/Levelbord/levels/energy_maze/index.html'
 };
 
 // localStorage key per level; add the others when those games exist
 const starKeys = {
     1: 'afval_sorteren_sterren'
+    2: 'waterspel_sterren'
+    4: 'groene_stad_sterren'
+    5: 'energy_maze_sterren'
 };
 
 function getStars(levelNumber) {
