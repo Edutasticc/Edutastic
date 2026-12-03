@@ -184,54 +184,68 @@ body {
 
 .settings-panel {
   position: relative;
-  width: 90%;
-  max-width: 450px;
-  padding: 35px;
-  background: #b77b3c;
-  border: 5px solid #74451e;
-  border-radius: 20px;
-  color: white;
-  box-shadow: 0 10px 35px rgba(0,0,0,0.5);
+  width: min(88vw, 88vh, 680px);
+  aspect-ratio: 3 / 2;
+  background: url('/Edutastic/Levelbord/assets/drawable/Instellingen.webp') center / contain no-repeat;
+  color: #74451e;
   animation: settingsAppear 0.25s ease;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .close-settings {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 35px;
-  height: 35px;
+  top: 18%;
+  right: 2%;
+  width: 12%;
+  height: 20%;
   border: none;
   border-radius: 50%;
-  background: #74451e;
-  color: white;
+  background: transparent;
+  color: transparent;
   cursor: pointer;
-  font-size: 18px;
-}
-
-.settings-panel h2 {
-  text-align: center;
-  margin-bottom: 30px;
+  font-size: 0;
 }
 
 .setting-item {
-  margin-bottom: 25px;
+  position: absolute;
+  top: 64%;
+  right: 10%;
+  left: 10%;
+  transform: translateY(-50%);
 }
 
 .setting-item label {
   display: block;
-  margin-bottom: 12px;
+  margin-bottom: clamp(8px, 1.5vh, 16px);
   font-weight: bold;
+  font-size: clamp(1.1rem, 2.4vw, 1.55rem);
+  text-align: center;
 }
 
 .volume-control {
   display: flex;
   align-items: center;
-  gap: 10px;
+  width: min(100%, 500px);
+  margin: 0 auto;
+  gap: clamp(8px, 1.2vw, 16px);
+  font-size: clamp(1rem, 2vw, 1.4rem);
 }
 
 .volume-control input {
   flex: 1;
+  min-width: 0;
+  height: clamp(20px, 3vh, 30px);
   cursor: pointer;
   accent-color: #f4c65e;
 }
@@ -310,34 +324,24 @@ body {
 
 .leaderboard-panel {
   position: relative;
-  width: 90%;
-  max-width: 450px;
-  padding: 35px;
-  background: #b77b3c;
-  border: 5px solid #74451e;
-  border-radius: 20px;
-  color: white;
-  box-shadow: 0 10px 35px rgba(0,0,0,0.5);
+  width: min(88vw, 88vh, 680px);
+  aspect-ratio: 1;
+  background: url('/Edutastic/Levelbord/assets/drawable/Leaderbord.webp') center / contain no-repeat;
   animation: leaderboardAppear 0.25s ease;
 }
 
 .close-leaderboard {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 35px;
-  height: 35px;
+  top: 15%;
+  right: 2%;
+  width: 12%;
+  height: 16%;
   border: none;
   border-radius: 50%;
-  background: #74451e;
-  color: white;
+  background: transparent;
+  color: transparent;
   cursor: pointer;
-  font-size: 18px;
-}
-
-.leaderboard-panel h2 {
-  text-align: center;
-  margin-bottom: 30px;
+  font-size: 0;
 }
 
 .leaderboard-panel .setting-item {
@@ -382,4 +386,3 @@ body {
     transform: scale(1);
   }
 }
-
