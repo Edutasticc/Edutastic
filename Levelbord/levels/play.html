@@ -11,13 +11,12 @@
           allow="fullscreen; autoplay; gamepad"></iframe>
 
   <script>
-    // One entry per level. Add the next games here when they exist.
+    // One entry per level. Add level 3 when that game exists.
     const GAMES = {
-      1: {
-        path: '/Levelbord/levels/ecosort/index.html',
-        gameId: 'afval_sorteren',
-        starsKey: 'afval_sorteren_sterren'
-      }
+      1: { path: '/Levelbord/levels/ecosort-3/index.html',   starsKey: 'afval_sorteren_sterren' },
+      2: { path: '/Levelbord/levels/waterspel/index.html',   starsKey: 'waterspel_sterren' },
+      4: { path: '/Levelbord/levels/groene_stad/index.html', starsKey: 'groene_stad_sterren' },
+      5: { path: '/Levelbord/levels/energy_maze/index.html', starsKey: 'energy_maze_sterren' }
     };
 
     const level = Number(new URLSearchParams(window.location.search).get('level'));
@@ -45,8 +44,8 @@
           return;
         }
 
-        // The game reports its result
-        if (data.game === game.gameId) {
+        // The game reports its result (0 to 3 stars)
+        if (data.stars !== undefined) {
           const stars = Number(data.stars);
           if (!(stars >= 0 && stars <= 3)) return;
 
