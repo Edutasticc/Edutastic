@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minigame</title>
+  <link rel="stylesheet" href="/Levelbord/levels/minigame.css">
+</head>
+<body>
+  <iframe class="game" id="game" title="Minigame"
+          allow="fullscreen; autoplay; gamepad"></iframe>
+
+  <script>
+    // One entry per level. Add level 3 when that game exists.
+    const GAMES = {
+      1: { path: '/Levelbord/levels/ecosort/index.html',   starsKey: 'afval_sorteren_sterren' },
+      2: { path: '/Levelbord/levels/waterspel/index.html',   starsKey: 'waterspel_sterren' },
+      4: { path: '/Levelbord/levels/groene_stad/index.html', starsKey: 'groene_stad_sterren' },
+      5: { path: '/Levelbord/levels/energy_maze/index.html', starsKey: 'energy_maze_sterren' }
+    };
+
+    const level = Number(new URLSearchParams(window.location.search).get('level'));
+    const game = GAMES[level];
+    const frame = document.getElementById('game');
+
+    if (!game) {
+      window.location.replace('/Levelbord/index.html');
+    } else {
+      document.title = 'Level ' + level + ' - Minigame';
+      frame.src = game.path;
+
+      window.addEventListener('message', function (event) {
+        if (event.source !== frame.contentWindow) return;
+        const data = event.data;
+        if (!data) return;
+
+        // The game's exit button
+        if (data.action === 'exit') {
+          if (window.history.length > 1) {
+            window.history.back();
+          } else {
+            window.location.href = '/Levelbord/index.html';
+          }
+          return;
+        }
+
+        // The game reports its result (0 to 3 stars)
+        if (data.stars !== undefined) {
+          const stars = Number(data.stars);
+          if (!(stars >= 0 && stars <= 3)) return;
+
+          const best = Number(localStorage.getItem(game.starsKey) || 0);
+          if (stars > best) {
+            localStorage.setItem(game.starsKey, String(stars));
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
