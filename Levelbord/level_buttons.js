@@ -10,7 +10,7 @@ const levelPaths = {
 const starKeys = {
     1: 'afval_sorteren_sterren',
     2: 'waterspel_sterren',
-    3: 'level3_sterren',          // placeholder until level 3 exists
+    3: 'red_de_oceaan_sterren',          
     4: 'groene_stad_sterren',
     5: 'energy_maze_sterren'
 };
