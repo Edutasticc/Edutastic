@@ -53,6 +53,9 @@
             ? 'http://localhost:5138/login'
             : '/login';
 
+        // Whoever opens the login page is no longer logged in
+        localStorage.removeItem('edutastic_user');
+
         togglePasswordButton.addEventListener('click', () => {
             const isPasswordVisible = passwordInput.type === 'password';
             passwordInput.type = isPasswordVisible ? 'text' : 'password';
@@ -83,6 +86,11 @@
                 });
 
                 if (response.ok) {
+                    // Remember who is logged in, so level progress is stored per account
+                    localStorage.setItem(
+                        'edutastic_user',
+                        document.getElementById('email').value.trim().toLowerCase()
+                    );
                     window.location.href = loginEndpoint.startsWith('/')
                         ? '/index'
                         : new URL('/index', loginEndpoint).href;

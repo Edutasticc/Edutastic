@@ -50,9 +50,11 @@
           const stars = Number(data.stars);
           if (!(stars >= 0 && stars <= 3)) return;
 
-          const best = Number(localStorage.getItem(game.starsKey) || 0);
+          const user = localStorage.getItem('edutastic_user') || 'gast';
+          const key = game.starsKey + ':' + user;
+          const best = Number(localStorage.getItem(key) || 0);
           if (stars > best) {
-            localStorage.setItem(game.starsKey, String(stars));
+            localStorage.setItem(key, String(stars));
           }
         }
       });

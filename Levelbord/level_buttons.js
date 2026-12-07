@@ -6,52 +6,71 @@ const levelPaths = {
     btn5: '/Levelbord/levels/play.html?level=5'
 };
 
-// localStorage key per level; must match the starsKey values in play.html
+// base key per level; must match the starsKey values in play.html
 const starKeys = {
     1: 'afval_sorteren_sterren',
     2: 'waterspel_sterren',
-    3: 'red_de_oceaan_sterren',          
+    3: 'red_de_oceaan_sterren',
     4: 'groene_stad_sterren',
     5: 'energy_maze_sterren'
 };
 
+function currentUser() {
+    return localStorage.getItem('edutastic_user') || 'gast';
+}
+
 function getStars(levelNumber) {
-    const key = starKeys[levelNumber];
-    return key ? Number(localStorage.getItem(key) || 0) : 0;
+    const base = starKeys[levelNumber];
+    if (!base) return 0;
+    return Number(localStorage.getItem(base + ':' + currentUser()) || 0);
 }
 
 function showStars(button, stars) {
     const label = document.createElement('div');
-    label.className = 'stars';
+    label.className = 'stars ' + button.id;
     label.setAttribute('role', 'img');
     label.setAttribute('aria-label', stars + ' van 3 sterren');
     label.textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
-
-    // Place the stars in the same grid cell as the button
-    const style = getComputedStyle(button);
-    label.style.gridColumn = style.gridColumn;
-    label.style.gridRow = style.gridRow;
-
     button.after(label);
 }
 
+// Draws the locked/unlocked state and the stars; safe to call repeatedly
+function render() {
+    document.querySelectorAll('.stars').forEach(function (el) { el.remove(); });
+
+    Object.keys(levelPaths).forEach(function (id) {
+        const levelNumber = parseInt(id.replace('btn', ''), 10);
+        const button = document.getElementById(id);
+        const isUnlocked = levelNumber === 1 || getStars(levelNumber - 1) >= 1;
+
+        button.classList.toggle('locked', !isUnlocked);
+        if (!isUnlocked) {
+            button.setAttribute('aria-disabled', 'true');
+            return;
+        }
+        button.removeAttribute('aria-disabled');
+
+        const stars = getStars(levelNumber);
+        if (stars > 0) {
+            showStars(button, stars);
+        }
+    });
+}
+
+// Click handlers are added once and check the lock at click time
 Object.keys(levelPaths).forEach(function (id) {
-    const levelNumber = parseInt(id.replace('btn', ''), 10);
-    const button = document.getElementById(id);
-    const isUnlocked = levelNumber === 1 || getStars(levelNumber - 1) >= 1;
-
-    if (!isUnlocked) {
-        button.classList.add('locked');
-        button.setAttribute('aria-disabled', 'true');
-        return;
-    }
-
-    const stars = getStars(levelNumber);
-    if (stars > 0) {
-        showStars(button, stars);
-    }
-
-    button.addEventListener('click', function () {
+    document.getElementById(id).addEventListener('click', function () {
+        if (this.classList.contains('locked')) return;
         window.location.href = levelPaths[id];
     });
+});
+
+render();
+
+// Redraw when the page comes back from the back/forward cache or a hidden tab
+window.addEventListener('pageshow', function (event) {
+    if (event.persisted) render();
+});
+document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') render();
 });
