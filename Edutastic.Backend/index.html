@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Edutastic | Levelbord</title>
-  <link rel="stylesheet" href="/Edutastic/Levelbord/styles.css">
-  <script src="/Edutastic/Levelbord/menu.js" defer></script>
-  <script src="/Edutastic/Levelbord/level_buttons.js" defer></script>
+  <link rel="stylesheet" href="/Levelbord/styles.css">
+  <script src="/Levelbord/menu.js" defer></script>
+  <script src="/Levelbord/level_buttons.js" defer></script>
+  <script src="/Levelbord/recy.js" defer></script>
   <audio id="gameMusic" autoplay loop preload="auto">
-  <source src="/Edutastic/Muziek/EdutasticMenuMusic.mp3" type="audio/mpeg">
+  <source src="/Muziek/EdutasticMenuMusic.mp3" type="audio/mpeg">
   </audio>
 </head>
 <body>
@@ -15,11 +16,11 @@
     <div class="levelboard-stage">
       <div class="navigation-buttons">
         <div class="levelboard-container">
-          <img src="/Edutastic/Levelbord/assets/drawable/Level1-button.png" alt="Levelbutton" class="levelboard-image btn1" id="btn1">
-          <img src="/Edutastic/Levelbord/assets/drawable/Level2-button.png" alt="Levelbutton" class="levelboard-image btn2" id="btn2">
-          <img src="/Edutastic/Levelbord/assets/drawable/Level3-button.png" alt="Levelbutton" class="levelboard-image btn3" id="btn3">
-          <img src="/Edutastic/Levelbord/assets/drawable/Level4-button.png" alt="Levelbutton" class="levelboard-image btn4" id="btn4">
-          <img src="/Edutastic/Levelbord/assets/drawable/Level5-button.png" alt="Levelbutton" class="levelboard-image btn5" id="btn5">
+          <img src="/Levelbord/assets/drawable/Level1-button.png" alt="Levelbutton" class="levelboard-image btn1" id="btn1">
+          <img src="/Levelbord/assets/drawable/Level2-button.png" alt="Levelbutton" class="levelboard-image btn2" id="btn2">
+          <img src="/Levelbord/assets/drawable/Level3-button.png" alt="Levelbutton" class="levelboard-image btn3" id="btn3">
+          <img src="/Levelbord/assets/drawable/Level4-button.png" alt="Levelbutton" class="levelboard-image btn4" id="btn4">
+          <img src="/Levelbord/assets/drawable/Level5-button.png" alt="Levelbutton" class="levelboard-image btn5" id="btn5">
         </div>
       </div>
     </div>
@@ -31,16 +32,16 @@
 
       <nav class="menu-content" aria-label="Menu">
         <a class="menu-option" href="#" id="openProfile" aria-label="Profiel">
-          <img src="/Edutastic/Levelbord/assets/drawable/Menu-Profiel.webp" alt="">
+          <img src="/Levelbord/assets/drawable/Menu-Profiel.webp" alt="">
         </a>
         <a class="menu-option" href="#" id="openLeaderboard" aria-label="Leaderboard">
-          <img src="/Edutastic/Levelbord/assets/drawable/Menu-Top.webp" alt="">
+          <img src="/Levelbord/assets/drawable/Menu-Top.webp" alt="">
         </a>
         <a class="menu-option" href="#" id="openSettings" aria-label="Instellingen">
-          <img src="/Edutastic/Levelbord/assets/drawable/Menu-Opties.webp" alt="">
+          <img src="/Levelbord/assets/drawable/Menu-Opties.webp" alt="">
         </a>
         <a class="menu-option" href="/" aria-label="Uitloggen">
-          <img src="/Edutastic/Levelbord/assets/drawable/Menu-Uit.webp" alt="">
+          <img src="/Levelbord/assets/drawable/Menu-Uit.webp" alt="">
         </a>
       </nav>
     </div>
@@ -75,6 +76,19 @@
         <h2 id="leaderboardTitle" class="visually-hidden">Leaderboard</h2>
       </section>
     </div>
+
+    <div id="recyChat">
+      <h2>Hoi Eco-held!</h2>
+      <p>Ik ben Recy! Waar wil je meer over weten?</p>
+    </div>
+
+    <div id="recyTekst">
+      <p>Heb je een vraag?</p>
+    </div>
+
+    <button id="recyKnop">
+      <img src="/Levelbord/assets/drawable/Recy.webp" alt="Recy, de EcoQuest-mascotte">
+    </button>
   </main>
 </body>
 </html>

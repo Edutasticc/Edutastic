@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Edutastic.Backend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d345afdf098964cd2432a41aeed04ee3e09ccf28")]
 [assembly: System.Reflection.AssemblyProductAttribute("Edutastic.Backend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Edutastic.Backend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -24,7 +24,7 @@ body {
   position: relative;
   width: 300vh;
   height: 100%;
-  background-image: url('/Edutastic/Levelbord/assets/drawable/Level_board.png');
+  background-image: url('/Levelbord/assets/drawable/Level_board.png');
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
@@ -98,7 +98,7 @@ body {
   height: calc(100vh - 40px);
   width: 250px;
   max-width: 42vw;
-  background-image: url('/Edutastic/Levelbord/assets/drawable/Menu-Balk.webp');
+  background-image: url('/Levelbord/assets/drawable/Menu-Balk.webp');
   background-repeat: no-repeat;
   background-size: 100% 100%;
   transform: translateX(70%);
@@ -186,7 +186,7 @@ body {
   position: relative;
   width: min(88vw, 88vh, 680px);
   aspect-ratio: 3 / 2;
-  background: url('/Edutastic/Levelbord/assets/drawable/Instellingen.webp') center / contain no-repeat;
+  background: url('/Levelbord/assets/drawable/Instellingen.webp') center / contain no-repeat;
   color: #74451e;
   animation: settingsAppear 0.25s ease;
 }
@@ -326,7 +326,7 @@ body {
   position: relative;
   width: min(88vw, 88vh, 680px);
   aspect-ratio: 1;
-  background: url('/Edutastic/Levelbord/assets/drawable/Leaderbord.webp') center / contain no-repeat;
+  background: url('/Levelbord/assets/drawable/Leaderbord.webp') center / contain no-repeat;
   animation: leaderboardAppear 0.25s ease;
 }
 
@@ -385,4 +385,128 @@ body {
     opacity: 1;
     transform: scale(1);
   }
+}
+
+
+/* Algemene knoppen */
+button:not(.toggle):not(.close-settings):not(.close-profile):not(.close-leaderboard) {
+    background-color: #81c784;
+    color: white;
+    font-family: "Comic Sans MS", cursive;
+    font-size: 16px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 15px;
+    margin: 6px;
+    cursor: pointer;
+}
+
+button:not(.toggle):not(.close-settings):not(.close-profile):not(.close-leaderboard):hover {
+    background-color: #388e3c;
+    transform: scale(1.05);
+    transition: 0.2s;
+}
+
+/* Recy als klikbare mascotte */
+#recyKnop {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    width: 175px;
+    height: 175px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    z-index: 9999;
+}
+
+#recyKnop img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    animation: recyAdemt 3s ease-in-out infinite;
+}
+
+#recyKnop:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+/* Tekstwolkje boven Recy */
+#recyTekst {
+    position: fixed;
+    bottom: 210px;
+    left: 20px;
+    background-color: white;
+    color: #2e7d32;
+    font-family: "Comic Sans MS", cursive;
+    padding: 12px 18px;
+    border-radius: 20px;
+    font-size: 16px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Chatvenster */
+#recyChat {
+    display: none;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 25%;
+    height: 100%;
+    background-color: #e8f5e9;
+    font-family: "Comic Sans MS", cursive;
+    padding: 25px;
+    box-sizing: border-box;
+    box-shadow: 4px 0 12px rgba(0, 0, 0, 0.2);
+    z-index: 9999;
+    overflow-y: auto;
+}
+
+#recyChat h2,
+#recyChat h3 {
+    color: #2e7d32;
+}
+
+/* Vraagknoppen in de chat */
+#recyChat button {
+    display: block;
+    width: 80%;
+    max-width: 320px;
+    margin: 8px auto;
+    padding: 8px 10px;
+    font-size: 14px;
+    border-radius: 17px;
+    white-space: normal;
+    line-height: 1.3;
+}
+
+/* Tekstbubbels in de chat */
+#recyChat p {
+    display: table;
+    background-color: white;
+    padding: 8px 10px;
+    border-radius: 17px;
+    max-width: 80%;
+    margin: 8px 0;
+    text-align: left;
+    color: #336633;
+    font-size: 14px;
+    line-height: 1.3;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+/* Ademhaling van Recy */
+@keyframes recyAdemt {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-8px) scale(1.03);
+    }
+
+    100% {
+        transform: translateY(0) scale(1);
+    }
 }
